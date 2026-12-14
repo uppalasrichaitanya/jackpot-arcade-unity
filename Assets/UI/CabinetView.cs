@@ -65,7 +65,6 @@ namespace Jackpot
             var texture = Resources.Load<Texture2D>("SlotArt/" + name);
             if (texture == null)
                 throw new InvalidOperationException("Missing slot artwork: " + name);
-            texture.filterMode = FilterMode.Point;
             return texture;
         }
 

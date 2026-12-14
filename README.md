@@ -46,6 +46,8 @@ Run the standalone checks from PowerShell 7 or later. They cover all 64 outcomes
 pwsh -File Tests/Test-SlotRules.ps1
 ```
 
+The Editor also has a batch play-mode smoke test. Run Unity with `-batchmode -nographics -projectPath <project-folder> -executeMethod Jackpot.JackpotSmokeTest.Run`. It checks the imported art, reel masks, one 50-credit spin, settlement against the stopped symbols, and credit reset.
+
 ## Assignment references
 
 - [Unity Slot Game Assignment](https://app.notion.com/p/Unity-Slot-Game-Assignment-246d48d8867b804198a1f4d3365cf67e)

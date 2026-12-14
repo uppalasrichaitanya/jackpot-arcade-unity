@@ -94,8 +94,8 @@ namespace Jackpot
             SlotUi.Fill(leverShaft, "Lever shaft highlight", new Rect(3, 0, 4, 185),
                 new Color32(168, 189, 221, 255));
 
-            leverKnob = SlotUi.Region(machine, "Lever knob", new Rect(551, 313, 94, 96), cabinet,
-                new Rect(688, 313, 94, 96)).rectTransform;
+            leverKnob = SlotUi.Art(machine, "Lever knob", new Rect(551, 313, 94, 94),
+                LoadTexture("lever-knob")).rectTransform;
             leverButton = ui.Action(machine, "Spin with lever", new Rect(549, 310, 100, 103), Color.clear,
                 () => spin());
 

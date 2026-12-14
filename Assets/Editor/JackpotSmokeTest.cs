@@ -66,6 +66,8 @@ namespace Jackpot
         {
             var cabinet = Resources.Load<Texture2D>("SlotArt/slot-machine1");
             Require(cabinet != null && cabinet.width == 816 && cabinet.height == 624, "Unexpected cabinet import size.");
+            var lever = GameObject.Find("Lever knob").GetComponent<RawImage>();
+            Require(lever.texture != null && lever.texture.name == "lever-knob", "The lever art did not load.");
             var reels = UnityEngine.Object.FindObjectsByType<ReelView>(FindObjectsSortMode.None);
             Require(reels.Length == 3 && reels.All(r => r.GetComponent<RectMask2D>() != null), "Three masked reels must exist.");
             Require(ReadCredits("CREDITS") == 500, "Unexpected starting credit balance.");

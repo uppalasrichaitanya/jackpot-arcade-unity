@@ -9,6 +9,4 @@
 *.user
 *.pidb
 .DS_Store
-/slot-assignment.zip
-/reference-frame.png
-/asset-sheet.png
+/Reference/*.zip

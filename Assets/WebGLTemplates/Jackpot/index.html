@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131327">
+  <title>Jackpot Arcade</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body { background: #131327; color: #f8f2e5; font: 600 16px/1.45 system-ui, sans-serif; }
+    canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+    aside { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; text-align: center; }
+    aside[hidden] { display: none; }
+    progress { width: min(260px, 72vw); height: 8px; accent-color: #ffc060; }
+  </style>
+</head>
+<body>
+  <canvas id="game" aria-label="Jackpot Arcade game" tabindex="0"></canvas>
+  <aside id="loader" aria-live="polite">
+    <span id="status">Loading Jackpot Arcade</span>
+    <progress id="progress" max="1" value="0" aria-label="Loading progress"></progress>
+  </aside>
+  <script>
+    const canvas = document.querySelector('#game');
+    const loader = document.querySelector('#loader');
+    const progress = document.querySelector('#progress');
+    const build = 'Build/';
+    const script = document.createElement('script');
+    const config = {
+      dataUrl: build + '{{{ DATA_FILENAME }}}',
+      frameworkUrl: build + '{{{ FRAMEWORK_FILENAME }}}',
+      codeUrl: build + '{{{ CODE_FILENAME }}}',
+      streamingAssetsUrl: 'StreamingAssets',
+      companyName: '{{{ COMPANY_NAME }}}',
+      productName: '{{{ PRODUCT_NAME }}}',
+      productVersion: '{{{ PRODUCT_VERSION }}}',
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    };
+
+    function showError(error) {
+      document.querySelector('#status').textContent = 'Could not start Jackpot Arcade. ' + String(error);
+      progress.hidden = true;
+    }
+
+    script.src = build + '{{{ LOADER_FILENAME }}}';
+    script.onload = () => createUnityInstance(canvas, config, value => { progress.value = value; })
+      .then(() => { loader.hidden = true; })
+      .catch(showError);
+    script.onerror = () => showError('Serve the WebGL build over HTTP and reload.');
+    document.body.append(script);
+  </script>
+</body>
+</html>
